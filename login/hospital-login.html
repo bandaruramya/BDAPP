@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hospital Login | LifeDrop</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<section class="auth-container">
+  <div class="auth-card">
+    <h2>Hospital Login</h2>
+
+    <input type="email" id="email" placeholder="Official Email">
+    <input type="password" id="password" placeholder="Password">
+
+    <button id="loginBtn" class="btn-primary full-width">
+      Login
+    </button>
+
+    <button id="googleBtn" class="btn-primary full-width">
+      Sign in with Google
+    </button>
+
+    <p id="forgotBtn" class="auth-link" style="cursor:pointer;">
+      Forgot password?
+    </p>
+
+    <p class="auth-link">
+      New hospital? <a href="../signup/hospital-signup.html">Register</a>
+    </p>
+  </div>
+</section>
+
+<script type="module">
+import { loginUser, signInWithGoogle, forgotPassword } from "../js/auth.js";
+
+// LOGIN
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    alert("Please enter email and password");
+    return;
+  }
+
+  await loginUser(email, password);
+});
+
+// GOOGLE LOGIN
+document.getElementById("googleBtn").addEventListener("click", () => {
+  signInWithGoogle("hospital"); // ✅ hospital role
+});
+
+// FORGOT PASSWORD
+document.getElementById("forgotBtn").addEventListener("click", () => {
+  const email = document.getElementById("email").value;
+  forgotPassword(email);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Requester Signup | LifeDrop</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<section class="auth-container">
+  <div class="auth-card wide">
+    <img src="../assets/logo.png" class="auth-logo" alt="Logo">
+    <h2>Requester Registration</h2>
+
+    <!-- INPUT FIELDS -->
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="text" id="phone" placeholder="Phone Number">
+    <input type="email" id="email" placeholder="Email">
+    <input type="text" id="city" placeholder="City">
+    <input type="text" id="relation" placeholder="Relation to Patient">
+
+    <label class="checkbox">
+      <input type="checkbox" id="confirmRequest">
+      I confirm this is a genuine blood request
+    </label>
+
+    <input type="password" id="password" placeholder="Password">
+
+    <!-- NORMAL SIGNUP -->
+    <button id="signupBtn" class="btn-primary full-width">
+      Create Requester Account
+    </button>
+
+    <!-- GOOGLE SIGN-IN -->
+    <button id="googleBtn" class="btn-primary full-width">
+      Sign in with Google
+    </button>
+
+  </div>
+</section>
+
+<script type="module">
+import { signupUser, signInWithGoogle } from "../js/auth.js";
+
+// ===============================
+// NORMAL SIGNUP
+// ===============================
+document.getElementById("signupBtn").addEventListener("click", async () => {
+  try {
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const email = document.getElementById("email").value;
+    const city = document.getElementById("city").value;
+    const relation = document.getElementById("relation").value;
+    const password = document.getElementById("password").value;
+    const confirmRequest = document.getElementById("confirmRequest").checked;
+
+    // VALIDATION
+    if (!email || !password) {
+      alert("Email and Password are required");
+      return;
+    }
+
+    if (!confirmRequest) {
+      alert("Please confirm the request");
+      return;
+    }
+
+    const requesterData = {
+      name,
+      phone,
+      city,
+      relation,
+      requestStatus: "Active"
+    };
+
+    alert("Creating requester account...");
+
+    await signupUser(email, password, "requester", requesterData);
+
+  } catch (error) {
+    alert("ERROR: " + error.message);
+    console.error(error);
+  }
+});
+
+// ===============================
+// GOOGLE SIGN-IN
+// ===============================
+document.getElementById("googleBtn").addEventListener("click", () => {
+  signInWithGoogle("requester"); // 🔥 role passed here
+});
+</script>
+
+</body>
+</html>

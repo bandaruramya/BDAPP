@@ -1,0 +1,299 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: #333;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 60px;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #c62828;
+}
+
+.logo img {
+  height: 40px;
+}
+
+.header nav a {
+  margin-left: 15px;
+  text-decoration: none;
+}
+
+/* BUTTONS */
+.btn-primary {
+  background: #c62828;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 6px;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #c62828;
+  padding: 10px 18px;
+  border: 1px solid #c62828;
+  border-radius: 6px;
+}
+
+.btn-outline {
+  color: #c62828;
+  padding: 8px 14px;
+}
+
+/* HERO */
+.hero {
+  display: flex;
+  align-items: center;
+  padding: 60px;
+  gap: 40px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: 48px;
+  color: #c62828;
+}
+
+.hero-text p {
+  margin: 20px 0;
+  font-size: 18px;
+  color: #555;
+}
+
+.hero-buttons a {
+  margin-right: 15px;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 500px;
+}
+
+/* SECTIONS */
+.section {
+  padding: 60px;
+  text-align: center;
+}
+
+.section.light {
+  background: #f9f9f9;
+}
+
+.section h2 {
+  font-size: 32px;
+  color: #c62828;
+  margin-bottom: 40px;
+}
+
+/* CARDS */
+.cards {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #fff;
+  padding: 25px;
+  width: 280px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+  color: #c62828;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #555;
+}
+
+/* FOOTER */
+.footer {
+  background: #c62828;
+  color: #fff;
+  padding: 25px;
+  text-align: center;
+}
+
+.footer-links a {
+  color: #fff;
+  margin: 0 10px;
+  text-decoration: none;
+}
+/* ROLE CARDS */
+.role-card {
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s;
+}
+
+.role-card:hover {
+  transform: translateY(-5px);
+}
+
+/* AUTH PAGES */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f9f9f9;
+}
+
+.auth-card {
+  background: #fff;
+  padding: 35px;
+  width: 360px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.auth-card h2 {
+  color: #c62828;
+  margin-bottom: 20px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.auth-link {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+.auth-link a {
+  color: #c62828;
+  text-decoration: none;
+}
+.auth-card.wide {
+  width: 420px;
+}
+
+.auth-card select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.auth-logo {
+  height: 50px;
+  margin-bottom: 10px;
+}
+
+.note {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 15px;
+}
+/* DASHBOARD */
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  background: #c62828;
+  color: #fff;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+}
+
+.sidebar a {
+  display: block;
+  color: #fff;
+  padding: 10px 0;
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.sidebar a.active,
+.sidebar a:hover {
+  font-weight: bold;
+  opacity: 1;
+}
+
+.main {
+  flex: 1;
+  padding: 30px;
+  background: #f9f9f9;
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.status.green {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status.red {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status.yellow {
+  background: #fff3cd;
+  color: #856404;
+}
+
+textarea {
+  width: 100%;
+  height: 80px;
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hospital Signup | LifeDrop</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<section class="auth-container">
+  <div class="auth-card wide">
+    <img src="../assets/logo.png" class="auth-logo" alt="Logo">
+    <h2>Hospital / Blood Bank Registration</h2>
+
+    <!-- INPUT FIELDS -->
+    <input type="text" id="hospitalName" placeholder="Hospital / Blood Bank Name">
+    <input type="text" id="licenseId" placeholder="Registration / License ID">
+
+    <select id="hospitalType">
+      <option value="">Hospital Type</option>
+      <option value="Government">Government</option>
+      <option value="Private">Private</option>
+      <option value="Blood Bank">Blood Bank</option>
+    </select>
+
+    <input type="text" id="city" placeholder="City">
+    <input type="text" id="authorizedPerson" placeholder="Authorized Person Name">
+    <input type="email" id="email" placeholder="Official Email">
+    <input type="text" id="phone" placeholder="Contact Number">
+    <input type="password" id="password" placeholder="Password">
+
+    <p class="note">
+      Verification Status: <strong>Pending (Admin Review)</strong>
+    </p>
+
+    <!-- NORMAL SIGNUP -->
+    <button id="signupBtn" class="btn-primary full-width">
+      Register Hospital
+    </button>
+
+    <!-- GOOGLE SIGN-IN -->
+    <button id="googleBtn" class="btn-primary full-width">
+      Sign in with Google
+    </button>
+
+  </div>
+</section>
+
+<script type="module">
+import { signupUser, signInWithGoogle } from "../js/auth.js";
+
+// ===============================
+// NORMAL SIGNUP
+// ===============================
+document.getElementById("signupBtn").addEventListener("click", async () => {
+  try {
+    const hospitalName = document.getElementById("hospitalName").value;
+    const licenseId = document.getElementById("licenseId").value;
+    const hospitalType = document.getElementById("hospitalType").value;
+    const city = document.getElementById("city").value;
+    const authorizedPerson = document.getElementById("authorizedPerson").value;
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const password = document.getElementById("password").value;
+
+    // VALIDATION
+    if (!email || !password) {
+      alert("Email and Password are required");
+      return;
+    }
+
+    const hospitalData = {
+      hospitalName,
+      licenseId,
+      hospitalType,
+      city,
+      authorizedPerson,
+      phone,
+      verificationStatus: "Pending"
+    };
+
+    alert("Creating hospital account...");
+
+    await signupUser(email, password, "hospital", hospitalData);
+
+  } catch (error) {
+    alert("ERROR: " + error.message);
+    console.error(error);
+  }
+});
+
+// ===============================
+// GOOGLE SIGN-IN
+// ===============================
+document.getElementById("googleBtn").addEventListener("click", () => {
+  signInWithGoogle("hospital"); // 🔥 role passed here
+});
+</script>
+
+</body>
+</html>

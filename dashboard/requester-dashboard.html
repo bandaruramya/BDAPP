@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Requester Dashboard | LifeDrop</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>Requester</h2>
+    <a class="active">Dashboard</a>
+    <a>Create Request</a>
+    <a>Request Status</a>
+    <a>Profile</a>
+    <a>Logout</a>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <h1>Blood Request</h1>
+
+    <div class="card">
+      <input type="text" placeholder="Blood Group Needed">
+      <input type="number" placeholder="Units Required">
+      <input type="text" placeholder="Hospital Name">
+      <textarea placeholder="Emergency Description"></textarea>
+
+      <p>AI Priority:
+        <span class="status red">Critical</span>
+      </p>
+
+      <button class="btn-primary">Submit Request</button>
+    </div>
+
+    <h2>Request Status</h2>
+    <div class="card">
+      <p>Status: <span class="status green">Matched with Donor</span></p>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
